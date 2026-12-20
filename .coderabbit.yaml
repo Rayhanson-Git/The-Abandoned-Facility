@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# The Abandoned Facility: a Twine (Chapbook 2.3.1) interactive story. The source is Twee 3 plus one
+# stylesheet and one script in src/; a small Node build turns it into a static page for GitHub Pages.
+# Runs entirely in the browser; no server, no accounts, saves stay in localStorage.
+# Reviews are limited to breaking bugs and serious, realistically exploitable security problems.
+
+language: en-US
+
+reviews:
+  profile: chill
+  poem: false
+  auto_review:
+    enabled: true
+
+  # Not reviewed: lockfiles, build output, generated and vendored files, the original class export,
+  # images, audio and fonts.
+  path_filters:
+    - "!package-lock.json"
+    - "!design/package-lock.json"
+    - "!dist/**"
+    - "!node_modules/**"
+    - "!design/node_modules/**"
+    - "!vendor/**"
+    - "!docs/original/**"
+    - "!assets/**"
+    - "!media/**"
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.jpeg"
+    - "!**/*.gif"
+    - "!**/*.webp"
+    - "!**/*.svg"
+    - "!**/*.ico"
+    - "!**/*.mp3"
+    - "!**/*.wav"
+    - "!**/*.ogg"
+    - "!**/*.ttf"
+    - "!**/*.woff"
+    - "!**/*.woff2"
+
+  path_instructions:
+    - path: "**/*"
+      instructions: |-
+        Comment ONLY on:
+        (1) Bugs that break or will break the game or its build: build failures, crashes, a passage the
+        player cannot leave or reach, broken links, saves that are lost or corrupted, wrong puzzle answers,
+        swallowed errors that hide failures.
+        (2) Serious, realistically exploitable security vulnerabilities that could harm players or the owner:
+        XSS, code injection, exposed or hardcoded secrets, unsafe third-party scripts, or anything that lets an
+        attacker run code in a player's browser or change what the published site serves.
+        Stay SILENT on: style, naming, formatting, docs, wording of the story, refactors, performance
+        nitpicks, 'consider' suggestions, generic best practices, and theoretical issues with no realistic
+        attack path. If a finding would not break the game and could not realistically be exploited to hurt
+        someone, do not post it.
+
+    - path: "src/story.twee"
+      instructions: |-
+        The story in Twee 3, rendered by Chapbook. Flag:
+        - Story variables or player-controlled values inserted into the page as HTML (Chapbook {inserts} or
+          raw HTML that includes a variable), which would allow XSS.
+        - <script> tags, inline event handlers (onclick and similar) or javascript: URLs inside passages.
+        - Links to passages that do not exist, and passages with no way out that are not deaths handled by
+          the script. (scripts/check.mjs also checks this; flag it if a change would slip past it.)
+
+    - path: "src/script.js"
+      instructions: |-
+        The game script: puzzles, saves, radio, evidence board, map, audio and menus. Flag:
+        - innerHTML, insertAdjacentHTML, outerHTML or document.write given anything that is not a fixed string,
+          especially save data read back from localStorage, passage names or story variables (XSS).
+        - eval, new Function, or setTimeout/setInterval called with a string.
+        - Media or scripts loaded from another host, or from a URL built from story or save data.
+        - Save data parsed from localStorage without a try/catch, so a damaged save breaks the game.
+        - Puzzle logic that makes a puzzle impossible to solve or accepts a wrong answer.
+
+    - path: "src/{head.html,style.css}"
+      instructions: |-
+        Page head and stylesheet. Flag third-party scripts, styles or fonts loaded from a host the owner does
+        not control, and a closing </style> or </script> that would end the inline block early.
+
+    - path: "scripts/**"
+      instructions: |-
+        The build, the story checker and their self-test (Node, no dependencies). Flag:
+        - Escaping in the build that lets passage text break out of <tw-passagedata> or the story data.
+        - A change that lets the checker pass a broken link, an unreachable passage or a dead end.
+        - Paths built from untrusted input, and files written outside dist/.
+        - Tests that can never fail or do not exercise the code they name.
+
+    - path: "design/**"
+      instructions: |-
+        The script that draws the README artwork. Flag only a change that makes its output differ between
+        runs or breaks the build.
+
+    - path: ".github/workflows/**"
+      instructions: |-
+        GitHub Actions: CI and the Pages deploy. Flag:
+        - Script injection: ${{ github.event.* }} or other untrusted values interpolated straight into a run:
+          step.
+        - pull_request_target (or workflow_run) that checks out and runs code from a fork with secrets or a
+          write token.
+        - Secrets or tokens echoed to logs or written into committed files.
+        - Permissions wider than the job needs; the Pages job should keep pages: write and id-token: write
+          scoped to deployment.
+        - A deploy that publishes anything other than the built dist/ folder.
+        - A workflow that can trigger itself in a loop, or a change that makes the check, test or build job
+          stop running or always pass.

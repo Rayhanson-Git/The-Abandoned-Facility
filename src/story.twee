@@ -1,0 +1,1170 @@
+:: StoryTitle
+The Abandoned Facility • Director’s Cut 3.2
+
+:: StoryData
+{
+  "ifid": "ECD1952C-E503-499C-90A0-0EB8C7080F9D",
+  "format": "Chapbook",
+  "format-version": "2.3.1",
+  "start": "Start",
+  "zoom": 1
+}
+
+:: Start
+found: false
+plate: false
+seal: false
+archive: false
+trust: false
+shared: false
+repair: false
+duet: false
+verified: false
+echoRun: false
+linked: false
+rebroadcast: false
+traced: false
+contact: false
+hasKey: false
+powerOff: false
+hasLog: false
+promise: false
+paired: false
+saved: false
+marked: false
+witness: false
+routeVent: false
+crossed: false
+left: false
+release: false
+--
+# The Abandoned Facility
+
+Your sister’s voice is coming from a station that went dark six years ago. The last ferry leaves at dawn.
+
+[[New game->Ferry]]
+
+:: Airlock
+# The door behind you
+
+The ferry captain gave you until first light. He wouldn’t put a boot on the pier. You got as far as the airlock before a wave took your feet out from under you.
+
+You come to on the tiles. The outer door has sealed. A yellow stripe marks an exit on the opposite side of the station. Someone has drawn a little fish on it in blue pencil.
+
+Mira used to draw those on your lunch bags. One fin was always bigger than the other.
+
+[[Pick up the radio by the drain->Receiver]]
+
+[[Read the faded crew notice->Notice]]
+
+:: Notice
+# Six winters
+
+NORTH SOUND / STATION 09
+
+[if echoRun]
+A wet thumbprint blots out your face in the window. You wipe it. The print stays on the other side.
+[continue]
+
+The photograph shows twelve people in orange coats, all leaning into the same wind. You find Mira in the second row. Beside her is a lanky apprentice with a cast on one arm. The caption calls him Eli Park.
+
+Someone has crossed out the printed head count and written eleven in pencil. Below it, in smaller letters, are the words “We counted on the boat.”
+
+[[Turn the photo over->Photo]]
+
+[[Reach for the radio->Receiver]]
+
+:: Photo
+# A date in pencil
+
+You recognize the date. Six years ago, a storm pushed half the north wall into the water. Eleven people came home. You spent the following week in a folding chair at the harbor office.
+
+The company sent a letter saying Mira had missed the evacuation call. You kept it because the signature looked like someone had practiced it a hundred times.
+
+[[Pick up the radio->Receiver]]
+
+:: Receiver
+# An open channel
+
+The radio still has its battery. A piece of tape covers the transmit key. On the back, scratched into the plastic, is the rule you and Mira used when the line was bad.
+
+**Count each burst. Three bursts make a channel.**
+
+A strip of yellow tape reads “After contact, sweep each room with the radio.” Something taps against the speaker. The same sequence repeats. Three small windows on the receiver are waiting for numbers.
+
+[[Tune the receiver->Channel]]
+
+:: Channel
+# Find the frequency
+
+Play the incoming signal. Count the pulses in each group, then set the three digits from left to right. You can replay it as often as you need.
+
+<span class="console-slot"></span>
+
+[[Listen to the open line->Voice]]
+
+:: Voice
+# Two voices
+
+“Little fish. If you’re hearing this, I need you to come down.”
+
+The voice is exactly as you remember it. Even the tiny whistle between her front teeth. A metal cup hits the floor. She starts again. The same cup falls in exactly the same place.
+
+Then a man cuts across the recording. “Whoever just tuned in, can you hear me? I’m below the tide room. The water’s up to the bench.”
+
+[[Answer him->Reply]]
+
+[[Keep listening in silence->Silent]]
+
+:: Reply
+contact: true
+--
+# A name on the line
+
+“I’m Eli. I came back for the field recorder. I thought I could get it out before the tide turned.”
+
+He remembers you. He asks if you still have the blue bike Mira bought you. You never learned to ride it.
+
+“Find the orange card. There’s a second lift downstairs. Please keep this frequency open. It’s been a long night.”
+
+[[Tell him you’ll come for him->Promise]]
+
+[[Tell him you need to understand first->Broken Hall]]
+
+:: Promise
+promise: true
+--
+# Your word
+
+“I’ll come down,” you say.
+
+He lets out a long breath. “Then I owe you something. I’m the one who sent that recording to the harbor yesterday. I didn’t know who else would come.”
+
+For a moment you consider putting the radio back in the water. Then you hook it to your coat.
+
+[[Follow the yellow line->Broken Hall]]
+
+:: Silent
+# Room tone
+
+You keep your thumb off the key. For a minute there’s only the sound of water running into a metal bucket. You can tell it’s getting fuller. Each drop lands on a slightly higher note.
+
+The voice says, “All right. I’ll keep trying.” There’s a cough. When the recording loops again, the cough doesn’t repeat.
+
+[[Follow the yellow line->Broken Hall]]
+
+:: Broken Hall
+# The broken hall
+
+The ceiling has come down across the corridor. A narrow gap runs along the floor. Higher up, a service ladder disappears into a pocket of darkness.
+
+A gust comes through the gap carrying a sound like a spoon turning in a glass. Something is catching the light on the bottom rung of the ladder.
+
+[[Climb to the service landing->Landing]]
+
+[[Crawl through the gap->Gap]]
+
+[[Risk the cracked upper walkway->Collapse]]
+
+:: Landing
+marked: true
+--
+# The tally
+
+A strip of brass hangs from a wire. Three symbols are stamped into it, each above a number.
+
+**Wave 7　  •　  Bell 2　  •　  Eye 5**
+
+A tiny sketch of the cabinet gives the order. Bell, eye, wave. Below it, the beginning of a carrier number. Try the receiver up here.
+
+The landing ends at a buckled hatch. From here you can see a door marked STORES and a broad round turbine housing on opposite sides of the junction. You rub the symbols onto your sleeve before climbing down.
+
+[[Pass under the rubble->Gap]]
+
+:: Gap
+# On your hands and knees
+
+The concrete shifts once as you pull yourself under it. Your coat catches. For a few seconds the only thing you can see is a blue fish, drawn on the wall an inch from your nose.
+
+You ease the fabric free. Beyond the gap is a three-way junction. Yellow paint leads straight ahead, through a curtain of red light.
+
+[[Stand up at the junction->Junction]]
+
+:: Junction
+# Three ways out
+
+[if found]
+The pillar is still ajar. You can smell the dry paper behind it.
+[continue]
+
+[if found]
+The chart room is open. The other doors lead west to the turbine and east to Stores.
+[else]
+The old station map is bolted to a pillar. The generator is west, Stores east. Below the map, pencil marks disappear into a dark seam. The inspection light might help.
+[continue]
+
+[if powerOff]
+The red curtain is gone. You can see the far end of the north hall.
+[else]
+A sign points west to the emergency control for the red grid.
+[continue]
+
+[if hasKey]
+The orange exit card is in your pocket.
+[else]
+A return slip says the last exit card went to Stores.
+[continue]
+
+[[Go west to the generator->Generator]]
+
+[[Go east to Stores->Stores]]
+
+[[Follow the stripe north->North]]
+
+[if found]
+[[Open the concealed chart room->Charts]]
+[continue]
+
+:: Generator
+# The turbine floor
+
+[if powerOff]
+The heavy wheel has stopped. A lazy tick travels around the rim as the metal cools. The emergency lights still work.
+[else]
+The entire room is built around a wheel as tall as a house. Under its roar you can feel a second, slower rhythm coming through your shoes.
+
+One of the loose copper leads is sparking against the manual release. A brass plate reads “Balance both tanks before shutdown.” Beyond it, two sight glasses show the water climbing and falling in opposite directions.
+[continue]
+
+[if !powerOff]
+[[Read the operator’s notebook->Notebook]]
+[continue]
+
+[if !powerOff]
+[[Work the balance controls->Balance]]
+[continue]
+
+[[Go back to the junction->Junction]]
+
+[if !powerOff]
+[[Grab the sparking manual release->Current]]
+[continue]
+
+:: Notebook
+# A note in the margin
+
+“Six in the left. Two in the right. The small jug holds four measures. Leave four in each big tank and the wheel will stop.”
+
+Someone has crossed out **four measures** and written **THREE. I replaced it on Friday.** The little jug is empty now. Someone has scratched a line one measure below the rim of B.
+
+Below the correction is a doodle of a fish with one enormous fin. It takes you a moment to close the book.
+
+[[Step up to the tanks->Balance]]
+
+[[Return to the turbine->Generator]]
+
+:: Balance
+# Equal pressure
+
+Balance A and B at **four each**. Empty C. Tap a tank, then its destination. Each pour stops when one empties or the other fills.
+
+<span class="console-slot"></span>
+
+[[Open the cutoff housing->Switch]]
+
+[[Step away from the tanks->Generator]]
+
+:: Cutoff
+powerOff: true
+--
+# After the noise
+
+For the first time since you arrived, you hear rain on the roof. The red glow under the door goes out. A little inspection cart rolls past the window on its own battery.
+
+Then three knocks travel up the pipe. They come again, harder this time. Someone below has noticed the quiet.
+
+[[Knock back->Knock]]
+
+[[Head for the junction->Junction]]
+
+:: Knock
+witness: true
+--
+# A reply through steel
+
+You tap the handle of the cutoff against the pipe. Once. Twice. You wait, then add five quick taps just to be sure.
+
+The person below sends back all seven, right down to the awkward pause. You put your palm against the pipe. For a second it feels almost like holding someone’s hand.
+
+[[Return to the junction->Junction]]
+
+:: Stores
+# East stores
+
+Rain has worked its way through the ceiling and into the paper files. The labels on the drawers have swollen into soft white tongues.
+
+[if hasKey]
+The card cabinet hangs open.
+[else]
+A dry orange cabinet sits above the waterline. Three symbols are engraved beside the lock.
+[continue]
+
+[if hasLog]
+Your copy of the incident tape is tucked inside your coat.
+[else]
+A tape deck on the desk is running on emergency power. A spool turns even though the speaker is off.
+[continue]
+
+[if !hasKey]
+[[Inspect the card cabinet->Cabinet]]
+[continue]
+
+[if !hasLog]
+[[Start the tape deck->Tape]]
+[continue]
+
+[[Return to the junction->Junction]]
+
+:: Cabinet
+marked: true
+--
+# Three little pictures
+
+The lock shows a **bell**, an **eye**, then a **wave**. The caretaker has hung a work apron on the next hook. There’s a thin brass rubbing in the pocket.
+
+[if marked]
+You compare it with the marks on your sleeve. They match.
+[else]
+You smooth the rubbing against the door.
+[continue]
+
+**Wave = 7　  •　  Bell = 2　  •　  Eye = 5**
+
+The carrier strip beneath the lock is scorched. If you copied the landing marks, the first dial is already set.
+
+[[Set the cabinet dials->Combination]]
+
+[[Return to Stores->Stores]]
+
+:: Combination
+# The card cabinet
+
+Read the symbols on the lock from left to right. **Bell / Eye / Wave.** Use the brass rubbing in your field notes if you need it.
+
+<span class="console-slot"></span>
+
+[[Take the orange card->Keycard]]
+
+[[Check the rubbing again->Cabinet]]
+
+:: Keycard
+hasKey: true
+--
+# Exit access
+
+There are two outlines in the dust. One is shaped like a keycard. The other is the size of a small tape recorder.
+
+The orange card bears Mira’s photograph. You remember her complaining that the photographer had made her take off her glasses. On the back she wrote “If found, please return to the sea.”
+
+[[Go back to the desk->Stores]]
+
+[[Head to the junction->Junction]]
+
+:: Tape
+# The incident reel
+
+The tape has snapped in three places. The loose lengths have fallen into separate trays. A grease pencil marks the start of each piece.
+
+A voice at the end of the longest strip says, “They’re going to call this an accident.” You turn the reel by hand. That voice belongs to the station director.
+
+[[Reassemble the recording->Splice]]
+
+[[Leave the reel behind->Stores]]
+
+:: Splice
+# What happened first?
+
+Restore the night watch. The warning came first. Listen to each strip or read its label, then join them in order across midnight.
+
+<span class="console-slot"></span>
+
+[[Copy the restored recording->Evidence]]
+
+[[Leave the tape deck->Stores]]
+
+:: Evidence
+hasLog: true
+--
+# The twelfth name
+
+At 23:58 Mira reports water in the lower gallery. At midnight the director orders the station sealed with her still below. He wants the instruments to finish recording the storm.
+
+Seven minutes later, on the ferry, Eli counts eleven people. You hear him say her name twice. The director tells him to start over.
+
+You pocket the copied reel. There’s a penciled diagram of a short passage through the vents on its sleeve.
+
+[[Return to Stores->Stores]]
+
+[[Head for the junction->Junction]]
+
+:: North
+# The north crossing
+
+[if powerOff]
+The red lenses are dark. The emergency lighting paints the empty frames a dull red.
+[else]
+The red grid is still lit. A brass arrow points back to the generator in the west wing.
+[continue]
+
+[if hasKey]
+The cradle on the gate is the same shape as Mira’s card.
+[else]
+An orange light blinks beside the words EXIT CARD REQUIRED. The spare should be in Stores.
+[continue]
+
+Beyond the gate the inspection cart rolls in a slow circle, calling out an evacuation order to an empty room.
+
+[if powerOff && hasKey]
+[[Use the orange card->Reader]]
+[continue]
+
+[[Go back to the junction->Junction]]
+
+:: Patrol
+# Please remain still
+
+The cart speaks in your sister’s voice. “Please remain still for the passenger count.” It moves to a painted square, waits, then returns to its cradle.
+
+The square has a weight scale. Above it a small screen shows eleven black dots and an empty circle. The exit is waiting for one more passenger.
+
+[if hasLog]
+The diagram on the tape sleeve shows a crawlspace into the counting booth.
+[continue]
+
+[[Wait for the cart to dock and step onto the scale->Scale]]
+
+[if hasLog]
+[[Take the narrow vent->Vent]]
+[continue]
+
+[[Go back for supplies->Junction]]
+
+[[Jump the moving platform->Fall]]
+
+:: Scale
+# Passenger twelve
+
+The scale sinks. A dot fills in. The cart chimes and the outer gate starts to open.
+
+A second screen wakes up. “OCCUPIED LEVELS BELOW GRADE WILL BE FLOODED AFTER DEPARTURE.” Someone has taped over the last two words. You peel the tape off just to be certain.
+
+The cart prints a ticket. Your sister’s name appears at the top.
+
+[[Take the ticket to the booth->Booth]]
+
+:: Vent
+routeVent: true
+--
+# Behind the glass
+
+You ease down into the counting booth. A thick ledger lies open under the glass. You can see the imprint of a name erased from the last line.
+
+Under the desk is a pedal labeled MANUAL COUNT. You press it. Twelve dots fill the screen and the exit opens. A second line of text warns that the lower level will flood when you leave.
+
+[[Read the message in the booth->Booth]]
+
+:: Booth
+# One name missing
+
+The phone rings before your hand reaches it. You expect the recording. Instead you hear someone struggling to get a breath.
+
+[if promise]
+“You said you’d come,” Eli says. “I’ve got the recorder. Her last message is still on it.”
+[else]
+“It’s Eli Park. I came for Mira’s recorder. I played her old distress call over the harbor channel to get someone here. I’m sorry.”
+[continue]
+
+[if hasLog]
+A spool turns on the other side of the glass. On the tape you took from Stores, the director said the booth was empty.
+[continue]
+
+[if routeVent]
+The ledger fits inside your coat. A carbon copy of the count sticks to your sleeve. You can use it to challenge the official account.
+[else]
+The ticket has printed the same seat twice. You tuck it into your sleeve.
+[continue]
+
+The phone goes dead. Water is pushing up through the seams in the floor. The booth has a stairwell and a door to the ferry pier.
+
+[[Take the stairs down->Stairs]]
+
+[[Check the departure controls->Depart]]
+
+[[Return for anything you missed->Junction]]
+
+:: Depart
+# The cost of leaving
+
+Through the glass you can make out a green light on the ferry. One pull on the handle will open the door and fill the lower gallery with seawater.
+
+[if witness]
+You think of the seven taps against your palm.
+[else]
+Something knocks against the pipes under your feet.
+[continue]
+
+The handle is cold enough to stick to your skin. There’s still time to turn around.
+
+[[Let go and take the stairs->Stairs]]
+
+[[Leave alone and flood the gallery->Alone]]
+
+:: Stairs
+# Below the waterline
+
+The first flight is dry. The handrail has pulled away from the wall on the flooded side. On the second flight you step into water cold enough to hurt. Each step sends a small wave ahead of you. At the bottom it passes through a grate and comes back carrying a paper boat.
+
+It’s folded from half a station map. On the underside, in fresh ink, someone has written “I can hear you walking.”
+
+[[Unfold the boat->Boat]]
+
+[[Call through the grate->Grate]]
+
+[[Wade into the fast water beyond the rail->Undertow]]
+
+:: Boat
+# Soundings
+
+A line drawn in ballpoint runs from the listening room to an old rescue lift. Three circles sit along the line. A note says that each sound in the room is paired with the same sound in another room.
+
+One pair is marked in pencil. Check the listening panel for the two salt stains. The paper tears where the pencil has worn it thin. You hold the pieces together long enough to trace the route with a finger.
+
+[[Call through the grate->Grate]]
+
+:: Grate
+# The man in the dark
+
+A coat sleeve moves on the other side. Eli has wedged himself onto a high shelf. An old field recorder is tied around his neck with a shoelace.
+
+“Do you remember those matching games she made for the school visits? She built one into the door. Said it was the only way to make the directors listen.”
+
+[if promise && witness && !trust]
+“You kept your word. And those seven knocks. I knew that was you.” He slides a small key across the floor. “There’s a booth beside the grate. See for yourself.”
+[continue]
+
+[if trust]
+Eli’s key is still in the lock. You tuck the transcript into your coat.
+[continue]
+
+[if !promise || !witness]
+He slips something into his pocket when you ask about the locked booth.
+[continue]
+
+[if contact && !promise]
+“You answered,” he says. “That was the first time in six hours anybody did.”
+[continue]
+
+He points to six little speaker grilles. Water is already lapping at the bottom row.
+
+[if trust && witness]
+Eli taps the rhythm you used at the turbine. His key can release the second latch if you send the first note through the pipe.
+[continue]
+
+[[Turn on the listening station->Pairs]]
+
+[[Ask why he waited six years->Why]]
+
+[if promise && witness && !trust]
+[[Unlock the side booth with Eli’s key->Monitor]]
+[continue]
+
+[if trust && witness]
+[[Repeat the seven knocks while Eli turns the key->Rescue]]
+[continue]
+
+:: Why
+repair: true
+--
+# What Eli signed
+
+“I was nineteen. They put a pen in my hand before we got to shore. They said I just had to confirm everyone on board was safe. I signed.”
+
+He looks down at his hands.
+
+“The paper they showed your family said everyone was on board.”
+
+The water carries a second little boat between you. This one is blank.
+
+[[Turn on the listening station->Pairs]]
+
+[[Return to the grate->Grate]]
+
+:: Pairs
+# The listening room
+
+Find three matching pairs. Touch two grilles to compare their sounds. Each pitch has a matching visual pattern. A correct pair stays lit.
+
+<span class="console-slot"></span>
+
+[[Slide the grate open->Rescue]]
+
+:: Rescue
+saved: true
+--
+# Somebody real
+
+The grate rises a few inches at a time. Eli rolls off the shelf into water up to his chest. You take his good arm and heave until both of you are sitting on the steps.
+
+[if promise]
+“You came,” he says. It sounds almost like a question.
+[else]
+“I didn’t think anyone would come this far,” he says.
+[continue]
+
+[if routeVent]
+Eli sees the carbon paper. “If they ask who changed the count, hold that up to the light. You can read the second signature.”
+[continue]
+
+He hands you the recorder. “The last thing on here is for you. Everything before that is for whoever asks.”
+
+[[Play Mira’s message->Message]]
+
+[[Ask Eli to play it with you->Together]]
+
+:: Message
+# Little fish
+
+You press the speaker to your ear. There’s a long stretch of nothing. You brace yourself for the sound of the cup.
+
+“Little fish. If you’re hearing this, I need you to come down to the harbor on Sunday. I finally fixed the chain. Bring that blue bike. I won’t let go this time.”
+
+A metal cup clatters to the floor. A gull cries. The tape ends.
+
+[[Look at the recording date->Date]]
+
+:: Together
+shared: true
+--
+# Two sets of hands
+
+Eli has to hold the battery door shut while you wind the tape back. Mira calls you little fish and asks you to come down to the harbor on Sunday. She’s fixed your bike. She promises to keep a hand on the seat until you’re ready.
+
+At the end you can hear Eli in the background asking if she wants tea. Beside you, six years older, he mouths the question exactly on time.
+
+[[Look at the recording date->Date]]
+
+:: Date
+# The missing half
+
+The date is the day before the storm. The call that brought you here was half an invitation to a bike ride.
+
+[if linked]
+You place the two tracks side by side. There is the cut you marked. Eli sees your finger stop at it.
+[else]
+“You cut it there,” you say.
+[continue]
+
+Eli nods. “I needed you to come.”
+
+[if trust]
+Eli holds the recorder out to you. “You saw the clock. We should get my statement before it changes again.”
+[continue]
+
+A deep metallic sound rolls through the station. The stairwell behind you is a smooth sheet of black water. The only way back is the rescue lift.
+
+[[Take the recorder and lead the way->Vault]]
+
+[if promise || shared || repair || contact || linked]
+[[Hand him the recorder and ask for the whole story->Confession]]
+[else]
+[[Ask Eli to go on record->Spare]]
+[continue]
+
+:: Confession
+paired: true
+--
+# Say it again
+
+[if repair && !contact && !shared]
+You turn away. The recorder clicks behind you.
+[else]
+You push the red button. “This time start with your name.”
+[continue]
+
+Eli looks at the turning wheels. He gives his name, the date, the number of passengers on the boat. He describes the paper he signed. Then he tells you exactly how he cut the message.
+
+You stop the tape and put it inside your coat. The silence between you is easier now.
+
+[[Follow the map to the lift->Vault]]
+
+:: Vault
+# A lift for two
+
+The rescue lift is suspended at the top of a deep shaft. Its counterweight has settled on the floor below. Between them is a brass indicator with seven marks.
+
+[if shared]
+Eli steadies the lamp. “Two long pulls will take you one past the landing. We can use the brake to hold it.”
+[else]
+Someone has written “Two long pulls will take you one past the landing.”
+[continue]
+
+A diagram shows the car descending in long steps and rising in short ones. Eli holds the lamp while you scrape the salt from the instructions. The surface ferry sounds its first horn.
+
+[[Study the lift controls->Lift]]
+
+[[Climb down the unsupported counterweight cable->Shaft]]
+
+:: Lift
+# Call the car
+
+Bring the indicator from **0 to 5** in exactly **four moves**. The long lever adds 3. The short lever subtracts 1. The brake holds for one move. Stay between 0 and 6.
+
+<span class="console-slot"></span>
+
+[[Board the lift->Car]]
+
+:: Car
+crossed: true
+--
+# Going up
+
+The car comes down with its doors open. It smells of warm oil and wet wool. Two sets of initials are carved into the bench. One set is Mira’s.
+
+Halfway up, the car stops beside a window. The lower gallery is full now. A little paper boat bumps against the glass, tips onto its side, and disappears.
+
+The doors open into the broadcast room, one flight above the pier.
+
+[[Step into the broadcast room->Broadcast]]
+
+:: Broadcast
+# The morning report
+
+A harbor dispatcher is asking why a dead station is transmitting. She has room for one minute of tape before the weather report. She can wait while you choose.
+
+[if echoRun]
+The needle will go below the first channel now. Check the three bearings on the radio.
+[continue]
+
+[if plate]
+There’s a crescent-shaped socket beside the console. The light above it needs the incident reel and a recorded witness.
+[continue]
+
+[if hasLog]
+You have the director’s order on tape. You could let the entire harbor hear it.
+[else]
+You left the incident reel upstairs. Without it there’s only Eli’s word about the passenger count.
+[continue]
+
+[if paired]
+Eli places his recorded statement beside the microphone.
+[else]
+Eli looks at the microphone. “Can I decide how much I say?”
+[continue]
+
+[if hasLog]
+[[Broadcast the station evidence->Proof]]
+[continue]
+
+[if paired || shared || promise || repair || contact]
+[[Give Eli the microphone->Testimony]]
+[else]
+[[Offer Eli the microphone without naming him->Testimony]]
+[continue]
+
+[[Keep the recordings private->Private]]
+
+[if plate && hasLog && paired]
+[[Connect the station zero plate->ZeroDesk]]
+[continue]
+
+[[Inspect the emergency relay->Relay]]
+
+[if routeVent && verified]
+[[Send the signed ledger with the reconstructed timeline->Check]]
+[continue]
+
+[if paired && shared && promise]
+[[Read the evidence together, live->Duet]]
+[continue]
+
+[if echoRun && rebroadcast]
+[[Answer the voice beneath the dial->Signal]]
+[continue]
+
+:: Proof
+# On the record
+
+You cue the reel to the first warning. The dispatcher asks for a clean time mark so she can log the recording. The tape counter shows three points, and you remember the order in which you joined them.
+
+[if traced]
+The warning you heard on the radio came two minutes before the seal. You wrote the time on your palm.
+[continue]
+
+“Give me the moment the director sealed the station,” she says. “I’ll start a minute on either side.”
+
+[if verified]
+[[Read the verified time from your notes->Public]]
+[continue]
+
+[[Send the 23:58 marker->Early]]
+
+[[Send the 00:00 marker->Public]]
+
+[[Send the 00:07 marker->Late]]
+
+:: Early
+# Two minutes early
+
+The dispatcher hears Mira reporting water in the gallery. “That’s the warning. Keep rolling until you hear the order.”
+
+[[Check the next marker->Proof]]
+
+:: Late
+# Seven minutes late
+
+A younger Eli counts the passengers. “You’ve got the boat,” the dispatcher says. “Go back to the station.”
+
+[[Rewind the reel->Proof]]
+
+:: Public
+release: true
+--
+# An open frequency
+
+You hold down the key. The director’s order goes out over the harbor, followed by the sound of eleven names being read on a boat.
+
+For five seconds after the tape stops there’s nothing. Then a trawler captain gives his name and says he heard it. A second boat does the same. Then a third.
+
+You keep the invitation to the bike ride for yourself.
+
+[[Walk down to the pier->Witnesses]]
+
+:: Testimony
+# A different count
+
+[if paired]
+Eli plays his statement, then takes the microphone to answer the dispatcher’s questions. His voice sounds smaller in the room than it did on the tape.
+[else]
+Eli chooses his words. He tells the harbor what he signed. His voice shakes on the first sentence. You slide the microphone closer so he can speak quietly.
+[continue]
+
+The dispatcher asks for the missing passenger’s name. This part you can do yourself.
+
+[[Say her name->Names]]
+
+:: Private
+# One last call
+
+“Two passengers coming out,” you tell the dispatcher. She asks if there’s anything else. You look at the little wheels of the recorder. For six years people have told you what your sister must have said. You want a morning to listen for yourself.
+
+You close the channel. Eli follows you down the stairs, keeping his good hand on the rail.
+
+[[Take the recording home->Sunday]]
+
+:: Alone
+left: true
+--
+# Eleven again
+
+The door opens. The water below you runs into the gallery with a sound like a long intake of breath. Halfway across the pier the radio goes quiet.
+
+[if hasLog]
+At the inquiry you play the director’s order. They ask who else was in the building when you left. The recorder is still running when you answer.
+[else]
+At the inquiry you say you heard a recording. It takes three tries before you can tell them about the other voice.
+[continue]
+
+The ferry captain hands you his manifest. There are eleven people on board.
+
+[[Return to the booth->Booth]]
+
+[[Main menu->Start]]
+
+:: Witnesses
+# The harbor heard
+
+By the time the ferry docks, people are waiting with their radios still in their hands. A woman in a flour-covered apron has written every word on the back of an order slip.
+
+[if seal]
+Before lunch the director’s signature is pinned to the door of the harbor office. A clerk stands beside it with a roll of tape, waiting for the rain.
+[continue]
+
+Six months later the station report is corrected. Mira’s name is the first one on the new page.
+
+On Sunday you take the blue bike down to the harbor. Halfway along the pier you realize you’re looking at the water instead of the pedals.
+
+[[Try another broadcast->Broadcast]]
+
+[[Main menu->Start]]
+
+:: Names
+# Twelve names
+
+“Mira Vale,” you say. The dispatcher spells it back. You hear the scratch of her pencil between letters.
+
+[if shared || paired || promise || contact || repair]
+At the pier Eli waits beside you while you file a second statement.
+[else]
+The dispatcher logged the voice as anonymous. At the pier you sign your own statement alone. Two weeks later a second one arrives by post.
+[continue]
+
+The clerk gives you a carbon copy. You fold it twice, tuck it inside your coat, and feel the paper soften in the rain.
+
+[if duet]
+The captain saves you two seats on the way home. At the end of the crossing Eli takes your hand off the recorder and the two of you finally sleep.
+[continue]
+
+In the morning paper the list finally runs to twelve names.
+
+[[Try another broadcast->Broadcast]]
+
+[[Main menu->Start]]
+
+:: Sunday
+# Sunday morning
+
+You take the long way home. At the kitchen table you play the whole message again, right through the gull at the end. This time you catch a laugh just before the cup hits the floor.
+
+A week later Eli sends you a photograph of the harbor. A little blue bike is leaning against the rail. Underneath he has written, “I can hold the seat if you want.”
+
+You write back, “Sunday.”
+
+[[Try another broadcast->Broadcast]]
+
+[[Main menu->Start]]
+
+:: Ferry
+# The last crossing
+
+The radio on the bridge wakes you. Somewhere in the static a woman calls you by a name only your sister knew.
+
+[if echoRun]
+A second ticket is tucked into your cuff, punched for the return trip. On the back, in your own hand, “Catch a transmission on each of the three decks. Try the gap below the first channel upstairs.”
+[continue]
+
+The captain cuts the engine. The lights at Station 09 come up one floor at a time.
+
+[[Step onto the pier->Airlock]]
+
+:: Collapse
+# The floor gives way
+
+One more step and the yellow paint splits down the middle. Your radio lands on the concrete a long time before you do.
+
+**Look for the low gap or the service ladder.**
+
+:: Current
+# A flash of white
+
+A blue arc leaps from the release to the handrail. For an instant every bolt in the ceiling casts a shadow. Then the wheel is the only thing moving.
+
+**Use the balance controls. The release is damaged.**
+
+:: Charts
+# An island missing
+
+A chart shows nine stations in a curve along the coast. Hold it against the light and a tenth building appears under Station 09. Someone has drawn a cable between the two.
+
+Below the chart hangs a little enamel plate stamped **00**. There’s a crescent cut out of one corner. A sketch shows the same shape beside the broadcast console.
+
+[[Examine the enamel plate->Plate]]
+
+[[Return to the junction->Junction]]
+
+:: Plate
+plate: true
+--
+# Under the paint
+
+You slide the plate free. Underneath, in your sister’s careful block lettering, is a warning.
+
+**The harbor channel is a copy. Keep the original reel. Ask the witness to speak on tape.**
+
+The radio clicks twice. Someone at the other end has been holding their breath.
+
+[[Return to the junction->Junction]]
+
+:: Reader
+# The card reader
+
+You wipe the salt off the glass. A thin line scans the empty cradle. Beneath it you can just make out the words **PHOTO FACING UP**.
+
+<span class="console-slot"></span>
+
+[[Cross the threshold->Patrol]]
+
+[[Return to the junction->Junction]]
+
+:: Fall
+# Between the rails
+
+The platform slides away before your weight settles. You catch the edge, but the metal is slick. Below you the old lift shaft runs all the way to the sea.
+
+**Wait for the cart to dock or find another route.**
+
+:: Undertow
+# Below the rail
+
+The current catches the back of your coat and pulls you under the stairs. You try to reach up. Your hands find only the underside of a step.
+
+**Stay on the landing. Call to the person beyond the grate.**
+
+:: Monitor
+trust: true
+--
+# The dry booth
+
+The wall is lined with transcripts. One has your name at the top. You recognize your own words from the airlock, right down to the way you promised Eli you would come.
+
+The time beside the transcript is six years old.
+
+Eli lifts the recorder to the window and points at its clock. The digits are running backwards.
+
+[[Copy the time stamp->Grate]]
+
+:: Shaft
+# Free fall
+
+The lift starts above you. The loose cable snaps taut, jerking out of your hands. For a second you see the light at the top of the shaft shrink to a pinprick.
+
+**Call the car with its levers.**
+
+:: Relay
+# The long signal
+
+The ferry gives its final horn. Beside the radio is a relay labeled ALL COASTAL STATIONS. The return spring is broken. You would have to hold the switch down through the entire recording.
+
+Eli can still catch the boat. If you stay, the tide will cover the pier before you finish.
+
+[[Send Eli ahead and hold the relay->Last]]
+
+[[Step back from the relay->Broadcast]]
+
+:: ZeroDesk
+archive: true
+--
+# Station zero
+
+The socket takes the plate. You feed the incident reel into the left deck and Eli’s statement into the right. A small window opens between them. Someone has written on the other side of the glass.
+
+[if trust]
+You compare the time stamp you copied with the handwriting. It matches. Eli reads the next word aloud before it appears.
+[else]
+The ink is fresh. A single drop runs slowly down the pane.
+[continue]
+
+**Little fish. Are you there yet?**
+
+[[Answer on the original channel->Zero]]
+
+[[Disconnect the plate->Broadcast]]
+
+:: Last
+# The last transmission
+
+The ferry goes out as a dark shape against a lighter patch of sea. You keep your palm on the spring.
+
+[if paired]
+Eli’s statement and your sister’s voice pass through every receiver along the coast.
+[else]
+Your sister’s invitation passes through every receiver along the coast. Nobody speaks over her this time.
+[continue]
+
+At dawn the captain puts his boat about. There is no pier to tie to. From the roof of the station a small orange sleeve waves once.
+
+Three fishing boats turn toward it.
+
+[[Try another broadcast->Broadcast]]
+
+[[Main menu->Start]]
+
+:: Zero
+# Station zero
+
+“I’m here,” you tell the glass.
+
+The woman on the other side pulls a blue bicycle into the light. Her hands are smudged with chain grease. Behind her a younger Eli is making tea.
+
+You have one breath before the connection closes. You say the only thing you can think of. “Take the early boat.”
+
+On the desk, the old crew photograph changes. Twelve people stand on the pier. Someone in a thirteenth coat is taking the picture.
+
+[[Try another broadcast->Broadcast]]
+
+[[Main menu->Start]]
+
+:: Switch
+# The last turn
+
+The pressure needles settle side by side. The release cover swings up. Inside are two levers, each worn smooth by a hundred hands.
+
+**Keep the sump pump running. Cut power only to the grid.**
+
+<span class="console-slot"></span>
+
+[[Leave the turbine floor->Cutoff]]
+
+:: Spare
+repair: true
+--
+# Off the record
+
+Eli folds both hands around the microphone. “You wouldn’t answer me on the radio. Now you want my voice on a tape?”
+
+You can leave the recorder with him. If he speaks, he decides what stays on it.
+
+[[Let him record his own statement->Confession]]
+
+[[Keep his name off the tape->Vault]]
+
+:: Check
+seal: true
+--
+# Carbon paper
+
+The dispatcher reads the two signatures back. Under Eli’s there is a second, heavier stroke, the same capital letter you traced on the company’s letter. For the first time in six years you have a name to put beside the order.
+
+“Make a copy,” she says. “I’ll keep the line open.”
+
+[[Send the signed record->Witnesses]]
+
+[[Keep the ledger for the inquiry->Broadcast]]
+
+:: Duet
+duet: true
+--
+# Two microphones
+
+Eli puts the headphones on you and holds one cup against his own ear. He reads the names while you read the times. There is a gap where the director told him to start over.
+
+Neither of you fills it. Someone on a fishing boat says, “We heard that.”
+
+[[Finish the count together->Names]]
+
+:: Signal
+# The other pier
+
+You turn the dial past its stop. Under the silence are three sounds you carried up with you. A cup. A latch. The bell on a bicycle.
+
+Mira has one hand on the saddle. The other rests against the glass. “I was looking for you,” she says. “Every time you came in, you turned the radio off before I could answer.”
+
+There is no room for a message this time. Only a sound.
+
+[[Ring the bell twice->Echo]]
+
+[[Let the carrier fade->Broadcast]]
+
+:: Echo
+# Both hands free
+
+You tap the little bell against the microphone. Across six winters a second bell answers.
+
+On the ferry, a woman in an orange coat keeps trying to fix the clasp of her watch. You know the little notch her thumbnail makes in the leather.
+
+You sit down and fasten it for her.
+
+On Sunday you reach the far end of the pier with both hands off the bars. Behind you, somebody laughs so hard she has to get off her bike.
+
+[[Listen once more->Broadcast]]
+
+[[Main menu->Start]]

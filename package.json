@@ -1,0 +1,14 @@
+{
+  "name": "the-abandoned-facility",
+  "private": true,
+  "type": "module",
+  "description": "A choice-driven Twine mystery on a flooded North Atlantic station.",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test scripts/test.mjs",
+    "start": "npm run build && python3 -m http.server 8000 --directory dist"
+  }
+}
