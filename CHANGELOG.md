@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Links to the live game, the share preview and the credits now use GitHub's own addresses.
+
 ## 2026-12-20: public repository
 
 The story, plot and endings are unchanged.
