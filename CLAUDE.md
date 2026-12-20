@@ -22,5 +22,5 @@
 - `design/` draws `assets/logo.svg`, `assets/hero.svg` and `assets/social.png`
   (`cd design && npm install && npm run build`). Its output is deterministic; commit the regenerated files.
 - `docs/original/` is the class submission exactly as exported from Twine. Do not edit it.
-- Do not change the plot or the endings. Public text stays plain, with no emoji, and never says or implies
-  that AI made the game. Never commit secrets.
+- Do not change the plot or the endings. Public text stays plain and confident, with no emoji. Never
+  commit secrets.

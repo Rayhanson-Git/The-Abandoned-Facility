@@ -43,15 +43,15 @@ It runs in any modern browser, on a computer or a phone. Headphones help.
 
 ## Features
 
-- **76 passages and seven endings**, spread across five chapters and an epilogue.
-- **Eight puzzles** built into the story: a radio signal, a door code, water tanks, a tape order, a pairs
+- 76 passages and seven endings, across four chapters and an epilogue.
+- Eight puzzles inside the story: a radio signal, a door code, water tanks, a tape order, a pairs
   sequence, the rescue lift, a card reader and a power switch.
-- **A radio and an evidence board** that you use to trace the voice and link what you find.
-- **A live station map** that follows you, plus a full blueprint.
-- **21 scene illustrations**, an ambient score synthesised in the browser, recorded surf, weather and
+- A radio for tracing the voice and an evidence board for linking what you find.
+- A station map that follows you, plus a full blueprint.
+- 21 scene illustrations, an ambient score synthesised in the browser, recorded surf, weather and
   cutscenes.
-- **Save slots, checkpoints, chapter select, an endings gallery and New Game+.**
-- **Settings** for music, weather and effects volume, radio voices, sound captions, motion, large text and
+- Save slots, checkpoints, chapter select, an endings gallery and New Game+.
+- Settings for music, weather and effects volume, radio voices, sound captions, motion, large text and
   the minimap. Motion also follows the system's reduced-motion setting.
 
 ## The story
@@ -59,8 +59,6 @@ It runs in any modern browser, on a computer or a phone. Headphones help.
 North Sound, Station 09, six years after it went silent. A ferry drops you at the pier in the rain with
 one night to find out why your sister's voice is on the air. The station is half under water and the
 power grid is failing.
-
-The rest is yours to find.
 
 ## How it is built
 
@@ -74,18 +72,20 @@ flowchart LR
   D --> E["GitHub Pages"]
 ```
 
-- **Story.** Written in Twine with the Chapbook 2.3.1 story format and kept here as Twee 3, so every
-  passage is plain text that can be read and reviewed.
-- **Game script.** One JavaScript file adds the puzzles, saves, radio, evidence board, map, Web Audio score
-  and canvas weather on top of Chapbook.
-- **Build.** `scripts/build.mjs` writes the story into the Chapbook runtime and copies the media beside it.
-  Pictures and sounds load as they are needed, so the page is about 335 kB instead of the 9.9 MB single
-  file Twine exports.
-- **Checks.** `scripts/check.mjs` fails the build if a link points nowhere, a passage cannot be reached, a
-  passage has no way out and is not a death, a scene picture or sound is missing, or an `[if]` reads a
-  variable nothing sets. CI runs it, the self-test and the build on Linux, macOS and Windows.
-- **Artwork.** `design/artwork.mjs` draws the logo, the banner and the social preview from code in the
-  game's own colours and font, the same way every time.
+I wrote the story in Twine with the Chapbook 2.3.1 story format. Here it is kept as Twee 3, so every
+passage is plain text that can be read and reviewed. One JavaScript file adds the puzzles, saves, radio,
+evidence board, map, Web Audio score and canvas weather on top of Chapbook.
+
+`scripts/build.mjs` writes the story into the Chapbook runtime and copies the media beside it. Pictures
+and sounds load as they are needed, so the page is about 335 kB instead of the 9.9 MB single file Twine
+exports.
+
+`scripts/check.mjs` fails the build if a link points nowhere, a passage cannot be reached, a passage has
+no way out and is not a death, a scene picture or sound is missing, or an `[if]` reads a variable nothing
+sets. CI runs it, the self-test and the build on Linux, macOS and Windows.
+
+`design/artwork.mjs` draws the logo, the banner and the social preview from code, in the game's own
+colours and font, and gives the same files on every run.
 
 ## Project structure
 
@@ -128,7 +128,9 @@ npm start
 cd design && npm install && npm run build
 ```
 
-To edit the story in Twine, import `src/story.twee` (Library, Import), then export it back as Twee.
+To read or edit the passages in Twine, import `src/story.twee` (Library, Import). The stylesheet and
+script stay in `src/style.css` and `src/script.js`, so preview the game with `npm start` rather than
+inside Twine.
 
 ## Credits
 
