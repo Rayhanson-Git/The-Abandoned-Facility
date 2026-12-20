@@ -8,13 +8,13 @@
 
 [![CI](https://github.com/Rayhanson-Git/The-Abandoned-Facility/actions/workflows/ci.yml/badge.svg)](https://github.com/Rayhanson-Git/The-Abandoned-Facility/actions/workflows/ci.yml)
 [![Deploy](https://github.com/Rayhanson-Git/The-Abandoned-Facility/actions/workflows/deploy.yml/badge.svg)](https://github.com/Rayhanson-Git/The-Abandoned-Facility/actions/workflows/deploy.yml)
-[![Play](https://img.shields.io/badge/play-in%20the%20browser-ff8954?style=flat-square)](https://rayhanson.tech/The-Abandoned-Facility/)
+[![Play](https://img.shields.io/badge/play-in%20the%20browser-ff8954?style=flat-square)](https://rayhanson-git.github.io/The-Abandoned-Facility/)
 [![Twine](https://img.shields.io/badge/Twine-Chapbook%202.3.1-90e2dc?style=flat-square)](https://klembot.github.io/chapbook/)
 [![License](https://img.shields.io/badge/license-MIT-061014?style=flat-square)](LICENSE)
 
 [About](#about) · [How to play](#how-to-play) · [Features](#features) · [The story](#the-story) · [How it is built](#how-it-is-built) · [Project structure](#project-structure) · [Run locally](#run-locally)
 
-<a href="https://rayhanson.tech/The-Abandoned-Facility/"><img src="assets/hero.svg" width="100%" alt="A flooded radio station at night, with a lit door at the end of a pier, beside the title The Abandoned Facility"></a>
+<a href="https://rayhanson-git.github.io/The-Abandoned-Facility/"><img src="assets/hero.svg" width="100%" alt="A flooded radio station at night, with a lit door at the end of a pier, beside the title The Abandoned Facility"></a>
 
 </div>
 
@@ -31,7 +31,7 @@ page, a checker that proves every passage connects, and the original file I hand
 
 ## How to play
 
-Play it at **[rayhanson.tech/The-Abandoned-Facility](https://rayhanson.tech/The-Abandoned-Facility/)**.
+Play it at **[rayhanson-git.github.io/The-Abandoned-Facility](https://rayhanson-git.github.io/The-Abandoned-Facility/)**.
 It runs in any modern browser, on a computer or a phone. Headphones help.
 
 - Choose a line to act. Number keys 1 to 9 pick a choice outside puzzles.
@@ -134,7 +134,7 @@ inside Twine.
 
 ## Credits
 
-Story, game design and code by Harvey Rayhanson ([rayhanson.tech](https://rayhanson.tech)).
+Story, game design and code by Harvey Rayhanson ([@Rayhanson-Git](https://github.com/Rayhanson-Git)).
 Built on Chapbook by Chris Klimas. Barlow Condensed by the Barlow Project Authors (SIL Open Font License
 1.1). Surf adapted from "Sea waves.wav" by Ganesh Mohan T (CC BY-SA 4.0). The full credits are in the
 game's Credits panel.
