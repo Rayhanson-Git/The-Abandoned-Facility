@@ -294,6 +294,8 @@ function target(){
 const loot=()=>[['Landing','Brass rubbing',visits.includes('Landing')],['Stores','Brass rubbing',visits.includes('Cabinet')],['Stores','Orange pass',get('hasKey')],['Stores','Incident reel',get('hasLog')],['Charts','Enamel plate',get('plate')],['Monitor','Time stamp',get('trust')],['Rescue','Field recorder',get('saved')],['Rescue','Statement',get('paired')]].filter(x=>x[2]);
 const radar=el('div','radar'),openChart=btn('',mapPanel,'chartOpen');radar.append(openChart);
 const atlas=el('dialog','atlas');atlas.id='blueprint';atlas.setAttribute('aria-label','Station blueprint');body.append(radar,atlas);
+// A click on the dimmed backdrop closes a panel; a drag that starts inside it does not.
+for(const d of [modal,atlas]){let fromOutside=false;const outside=e=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};d.addEventListener('pointerdown',e=>{fromOutside=e.target===d&&outside(e)});d.addEventListener('click',e=>{if(fromOutside&&e.target===d&&outside(e))d.close();fromOutside=false})}
 let level=0,chosen='',zoom=1,dx=0,dy=0,lastPoint,drag=null,suppress=false;
 const activeMap=()=>!!whereIs(here)&&!fatal.includes(here)&&chap>0&&chap<5;
 function syncVisibility(){radar.hidden=!activeMap()||!pref.radar;if(atlas.open)syncToggle()}
@@ -600,6 +602,7 @@ function respond(node,which){
 }
 function trimScene(root){
  root.querySelectorAll('.choice').forEach((p,i)=>p.style.setProperty('--index',Math.min(5,i)));
+ [...root.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(8,i)));
  root.querySelectorAll('.coverlinks button').forEach(b=>{
   let k=Object.entries({Load:'cases',Chapters:'book',Endings:'ending',Credits:'info',New:'plusmark'}).find(([label])=>b.textContent.startsWith(label));
   if(k)b.prepend(icon(k[1]))
@@ -1139,7 +1142,10 @@ function refresh(){
  let name=get('passage.name'),root=story.firstElementChild;
  if(!root||root.dataset.ready||!places[name]||!root.querySelector('h1'))return;
  endShow();readPuzzle=()=>null;root.dataset.ready='1';sceneSerial++;here=name;[scene,chap,kind,hint]=places[name];
- body.dataset.scene=(name==='North'&&get('powerOff'))?'entry':scene;body.dataset.chapter=chap;body.classList.toggle('cover',!chap);
+ const artNode=$('#art'),was=getComputedStyle(artNode).backgroundImage;
+ body.dataset.scene=(name==='North'&&get('powerOff'))?'entry':scene;
+ // The old picture dissolves from the top down over the new one, like a signal coming in.
+ if(pref.motion&&was!=='none'&&was!==getComputedStyle(artNode).backgroundImage){const fade=el('div','was');fade.style.setProperty('--was',was);artNode.prepend(fade);setTimeout(()=>fade.remove(),700)}body.dataset.chapter=chap;body.classList.toggle('cover',!chap);
  notes.hidden=!chap;gear.hidden=!!chap;menu.hidden=!chap;
  let title=root.querySelector('h1'),tag=el('div','tag',!chap?'Director’s Cut   /   Harvey Rayhanson':chap===5?'Ending  0'+(ending.indexOf(name)+1)+'  /  07':'0'+chap+'   /   '+sections[chap]);
  title.before(tag);if(!chap)title.innerHTML='<small>The</small>Abandoned<br>Facility<span>.</span>';

@@ -47,7 +47,7 @@ body.cover #page article h1{font-size:clamp(84px,min(9.1vw,15vh),170px);line-hei
 .cover h1 span{color:var(--orange)}
 .cover #page article p{max-width:24em;color:#e5eeee;font-size:1.07em}
 .cover #page article .primary passage-link{width:min(100%,300px);min-height:60px;margin-top:1.75em;letter-spacing:.02em}
-dialog{background:#0a191f;border:1px solid #466168;border-top:3px solid var(--orange);color:#e5eded;width:min(92vw,510px);padding:30px 32px;box-shadow:0 24px 60px #0008;max-height:84svh;overflow:auto}
+dialog{background:#0a191f;border:1px solid #466168;border-top:3px solid var(--orange);color:#e5eded;width:min(92vw,510px);padding:30px 32px;box-shadow:var(--lift-4);max-height:84svh;overflow:auto}
 dialog::backdrop{backdrop-filter:blur(8px);background:#02090fcc}
 dialog h2{font-size:40px}dialog h3{font:var(--code);text-transform:uppercase;letter-spacing:.13em;color:var(--orange);margin:20px 0 5px}dialog p{margin:0;color:#cedbdd;font:16px/1.5 Arial,sans-serif}dialog button{margin:22px 7px 0 0}dialog button.close{border-color:var(--orange)}
 .puzzle{background:#08191fde;border:1px solid #8fc6c44d;padding:16px;margin:18px 0 12px;border-radius:4px}
@@ -295,7 +295,7 @@ body[data-room=Ferry] .cut[data-frame="3"] strong{text-transform:uppercase}
 .glyph{display:inline-block;flex-shrink:0;vertical-align:middle;pointer-events:none}
 .glyph:not(:only-child){margin-right:7px}
 #top nav button .glyph{margin-right:0}
-.radar{width:clamp(192px,16.5vw,244px);border-color:#65908f80;border-radius:7px;box-shadow:0 12px 26px #0006,inset 0 0 0 3px #0a161b80;background:#07191eea;transition:border-color .23s,box-shadow .23s,translate .26s}
+.radar{width:clamp(192px,16.5vw,244px);border-color:#65908f80;border-radius:7px;box-shadow:var(--lift-3),inset 0 0 0 3px #0a161b80;background:#07191eea;transition:border-color .23s,translate .32s var(--spring)}
 .radar .radarTitle{display:flex;align-items:center;gap:10px;color:#f4f4e7;padding:8px 10px;letter-spacing:.1em;border-color:#89dbca3d;font-size:11px}
 .radarTitle i{font-style:normal;color:#faa16e;border-right:1px solid #94a9a966;padding-right:9px}
 .radarTitle svg{margin-left:auto;margin-right:0;color:var(--mapink);width:15px;height:15px;transition:scale .2s}
@@ -342,7 +342,7 @@ body[data-room=Ferry] .cut[data-frame="3"] strong{text-transform:uppercase}
 .survey .ping{stroke-width:2.4}
 .survey .diamond{fill:#ffe47b;stroke:#725222;stroke-width:1.8}
 .atlas .unit .ink,.atlas .unit .fixture,.survey .marker{pointer-events:none}
-.atlas{width:min(95vw,1060px);max-height:94svh;background:linear-gradient(125deg,#102931,#08171e 68%);padding:22px 25px;border:1px solid #67938e9c;border-radius:8px;box-shadow:inset 0 2px 0 #86d8c5,0 28px 100px #0009}
+.atlas{width:min(95vw,1060px);max-height:94svh;background:linear-gradient(125deg,#102931,#08171e 68%);padding:22px 25px;border:1px solid #67938e9c;border-radius:8px;box-shadow:inset 0 2px 0 #86d8c5,var(--lift-4)}
 .atlas .chartHead h2{font-size:36px;margin:0}.atlas .surveyTag{margin-left:8px;border-left:1px solid #53848880;padding-left:15px}
 .atlas .decks{gap:22px;border-bottom:1px solid #8ed4bc3b;margin:9px 0 16px}
 .atlas .decks button{border:0;border-bottom:2px solid transparent;background:none;padding:9px 0;color:#a1b9ba;border-radius:0}
@@ -404,7 +404,7 @@ button:active:not(:disabled),#page article passage-link.link:active{filter:brigh
 .coverlinks{max-width:480px;gap:4px 16px}
 body.cover #page article .withSave .resume+.primary passage-link{background:#10222dcc;margin-top:6px}
 body.cover #page article .withSave .resume+.primary passage-link:hover{background:#173039;color:var(--ink)}
-dialog:not(.atlas){background:linear-gradient(140deg,#112933,#091920 56%,#06151a);border:1px solid #7190948a;box-shadow:inset 0 2px var(--orange),0 21px 80px #0008;border-radius:9px}
+dialog:not(.atlas){background:linear-gradient(140deg,#112933,#091920 56%,#06151a);border:1px solid #7190948a;box-shadow:inset 0 2px var(--orange),var(--lift-4);border-radius:9px}
 dialog[open]{animation:openPanel .24s cubic-bezier(.16,.8,.38,1) both}
 dialog[open]::backdrop{animation:shadeIn .2s ease-out}
 @keyframes shadeIn{from{background-color:transparent;backdrop-filter:none}}
@@ -427,7 +427,7 @@ dialog[data-panel=Settings] button[aria-pressed]:after{content:'';border:1px sol
 dialog[data-panel=Settings] button[aria-pressed=true]:after{background-color:#31675e;background-position:15px 0;background-image:radial-gradient(circle at 8px 50%,#a8ffe3 0 5px,transparent 6px)}
 dialog[data-panel="Field notes"] h3:first-of-type{color:#f6db91}
 dialog[data-panel="Field notes"] p{padding-left:11px;border-left:1px solid #5d8a8959}
-dialog.receiver{box-shadow:inset 0 2px var(--accent),0 21px 80px #0008}
+dialog.receiver{box-shadow:inset 0 2px var(--accent),var(--lift-4)}
 .rxnote{min-height:18px}.tuner.locked .freq{text-shadow:0 0 17px #ff935344}
 .tuner.locked .trace{filter:drop-shadow(0 0 5px #81d1ba4d)}
 .tuner input{touch-action:pan-y}
@@ -457,7 +457,7 @@ dialog.receiver{box-shadow:inset 0 2px var(--accent),0 21px 80px #0008}
 .toast{border-radius:0 4px 4px 0;translate:0 -5px;transition:translate .24s,opacity .27s}
 .toast.up{translate:0 0}
 @media(hover:hover){
- .radar:hover{translate:0 -2px;box-shadow:0 8px 26px #0008,0 0 14px #83ddbc25}
+ .radar:hover{translate:0 -2px}
  .radar:hover .expand{scale:1.19}
  #page article passage-link.link:hover,#page article passage-link.link:focus-visible{transform:none;box-shadow:inset 3px 0 var(--accent)}
  #page article .primary passage-link.link:hover,.resume:hover,.puzzle .go:hover{box-shadow:0 6px 24px #f9945229}
@@ -727,3 +727,53 @@ body[data-scene="store"] #art,.roomView[data-view="store"]{background-image:url(
 body[data-scene="tape"] #art,.roomView[data-view="tape"]{background-image:url(media/scenes/tape.jpg)}
 body[data-scene="tower"] #art,.roomView[data-view="tower"]{background-image:url(media/scenes/tower.jpg)}
 body[data-scene="vault"] #art,.roomView[data-view="vault"]{background-image:url(media/scenes/vault.jpg)}
+
+/* Motion pass (2026-12). Springs and an elevation scale shared by every panel. */
+:root{--spring:cubic-bezier(.34,1.45,.64,1);--out:cubic-bezier(.16,1,.3,1);--in:cubic-bezier(.4,0,1,1);--rim:inset 0 1px 0 #ffffff14,inset 0 0 0 1px #ffffff0a;--ring:0 0 0 1px #01080bcc;--lift-3:var(--rim),var(--ring),0 2px 4px #01080b66,0 4px 8px -2px #01080b59,0 8px 16px -4px #01080b4d,0 16px 32px -8px #01080b40;--lift-4:var(--rim),var(--ring),0 2px 4px #01080b73,0 4px 8px -2px #01080b66,0 8px 16px -4px #01080b59,0 16px 32px -8px #01080b4d,0 32px 64px -16px #01080b40}
+/* Scene change: the old picture dissolves top to bottom over the new one. */
+#art .was{position:absolute;inset:0;z-index:-1;pointer-events:none;background:inherit;background-image:var(--was);-webkit-mask:linear-gradient(transparent 40%,#000 60%) 0 100%/100% 250% no-repeat;mask:linear-gradient(transparent 40%,#000 60%) 0 100%/100% 250% no-repeat;animation:tunein .6s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes tunein{to{-webkit-mask-position:0 0;mask-position:0 0}}
+/* Passage entrance: the tag line draws, the headline rises out of a mask, the text follows. */
+#page article>div{animation:none}
+#page article>div>*{animation:arrive .42s var(--out) backwards;animation-delay:calc(var(--i,0) * 40ms)}
+#page article>div>h1{animation-name:rise;animation-duration:.5s}
+@keyframes rise{from{opacity:0;translate:0 .3em;clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+#page article .tag:before{transform-origin:left;animation:draw .5s var(--out) backwards}
+@keyframes draw{from{scale:0 1}}
+#page article div>.choice{animation:slidein .42s var(--spring) backwards;animation-delay:calc(var(--i,0) * 40ms)}
+@keyframes slidein{from{opacity:0;translate:-14px 0}}
+#page article div>.puzzle.cleared~.choice{animation-delay:0s}
+/* Choices and buttons: hop and settle on hover, give a little on press. */
+button:not(:disabled),#page article passage-link.link{transition:color .18s,background-color .18s,border-color .2s,box-shadow .2s,translate .32s var(--spring),scale .14s var(--out),filter .14s}
+button:active:not(:disabled):not(.idcard,.tank),#page article passage-link.link:active{scale:.97}
+#page article passage-link.link:active{scale:.985}
+#page article passage-link.link:after{transition:translate .34s var(--spring),color .2s}
+#page article passage-link.link:before{transition:color .2s}
+#page article .choice:not(.primary) passage-link.link:is(:hover,:focus-visible):before{color:var(--accent)}
+#top button svg,.tools button svg{animation:iconin .2s var(--out) backwards}
+@keyframes iconin{from{opacity:0;filter:blur(3px);scale:.8}}
+/* Panels: grow in with a small overshoot, leave faster than they came, and close from the backdrop. */
+dialog[open]:not(.atlas){animation-duration:.28s;animation-timing-function:cubic-bezier(.34,1.3,.64,1)}
+dialog{transition:display .14s allow-discrete,overlay .14s allow-discrete}
+dialog:not([open]){pointer-events:none;animation:closePanel .14s var(--in) forwards}
+@keyframes closePanel{to{opacity:0;scale:.97}}
+dialog::backdrop{transition:background-color .14s var(--in),backdrop-filter .14s var(--in),display .14s allow-discrete,overlay .14s allow-discrete}
+dialog:not([open])::backdrop{background-color:transparent;backdrop-filter:none}
+/* Status line: springs in from the side, slips out quickly. */
+.toast{box-shadow:var(--lift-3);translate:14px 0;transition:translate .16s var(--in),opacity .16s var(--in)}
+.toast.up{translate:0 0;transition:translate .36s var(--spring),opacity .2s var(--out)}
+/* A solved console swells once and a ring of light leaves it. */
+.puzzle{position:relative}
+#page article .puzzle.cleared{animation:confirm .45s var(--out)}
+@keyframes confirm{40%{scale:1.012}}
+.puzzle.cleared:after{content:'';position:absolute;inset:-1px;border:1px solid var(--accent);border-radius:inherit;pointer-events:none;animation:ring .6s var(--out) forwards}
+@keyframes ring{from{opacity:.9}to{opacity:0;scale:1.03 1.1}}
+/* Thin scroll bars in the panels' own colour, shown on hover. */
+html{scrollbar-width:thin;scrollbar-color:#24434a #061014}
+dialog{scrollbar-width:thin;scrollbar-color:transparent transparent}
+dialog:hover{scrollbar-color:#90e2dc4d transparent}
+dialog::-webkit-scrollbar{width:6px}
+dialog::-webkit-scrollbar-thumb{background:transparent;border-radius:3px}
+dialog:hover::-webkit-scrollbar-thumb{background:#90e2dc4d}
+body.still #art .was{display:none}
+@media (prefers-reduced-motion:reduce){#art .was{display:none}}
