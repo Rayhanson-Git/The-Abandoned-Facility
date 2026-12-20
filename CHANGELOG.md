@@ -4,6 +4,16 @@
 
 ### Changed
 - Links to the live game, the share preview and the credits now use GitHub's own addresses.
+- Motion pass on the existing look. When the scene changes, the old picture dissolves from the top down
+  instead of cutting. Each passage draws its chapter line, raises its headline and brings the text in
+  one line after another, and the choices slide in with a small bounce. Choices and buttons give a
+  little when pressed.
+- Panels shrink away when they close instead of vanishing, and a click on the dimmed area around a
+  panel now closes it, the same as Escape.
+- One layered shadow scale for panels, the map and the status line, in place of single heavy blurs.
+- A solved console swells once and sends out a ring of light. The status line slides in from the side.
+- Thin scroll bars in the game's own colours, shown in panels on hover.
+- All of it stays off with reduced motion and with the game's own motion switch.
 
 ## 2026-12-20: public repository
 
