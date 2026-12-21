@@ -1,7 +1,7 @@
 // Draws assets/logo.svg, assets/hero.svg and assets/social.png.
-// Deterministic: a fixed seed drives every random choice, and all words are
-// turned into outlines with the game's own font, so the files never change
-// between runs and render the same on GitHub, in a browser or as a PNG.
+// Deterministic: the banner uses the game's own title picture (media/scenes/coast.jpg) and every word is
+// turned into outlines with the game's own font, so the files never change between runs and render the
+// same on GitHub, in a browser or as a PNG.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,21 +11,11 @@ import { Resvg } from '@resvg/resvg-js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FONT = opentype.parse(fs.readFileSync(path.join(ROOT, 'media/fonts/barlow.ttf')).buffer.slice(0));
 
-// The game's palette (src/style.css).
+// The game's palette (src/style.css, "Field recorder").
 const C = {
-  ground: '#061014', panel: '#0a191f', panel2: '#0c2028', edge: '#16313a',
-  ink: '#eff3eb', dim: '#adc2c4', sea: '#90e2dc', orange: '#ff8954',
+  ground: '#061014', hull: '#071419', hullTop: '#0b1c22', seam: '#1c3a42', seam2: '#16323a',
+  ink: '#eff3eb', dim: '#adc2c4', tick: '#3d6168', major: '#5c858b', sea: '#90e2dc', orange: '#ff8954',
 };
-
-// Small seeded generator (mulberry32), so "random" detail is the same every run.
-function rng(seed) {
-  return () => {
-    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 const r1 = (n) => Math.round(n * 10) / 10;
 
 function text(str, { size, x, y, fill = C.ink, anchor = 'start', tracking = 0, opacity }) {
@@ -35,105 +25,63 @@ function text(str, { size, x, y, fill = C.ink, anchor = 'start', tracking = 0, o
   return { w, svg: `<path d="${d}" fill="${fill}"${opacity != null ? ` opacity="${opacity}"` : ''}/>` };
 }
 
-const svg = (w, h, title, desc, body, defs = '') =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="t d">` +
+const svg = (w, h, title, desc, body, defs = '', box = `0 0 ${w} ${h}`) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${box}" role="img" aria-labelledby="t d">` +
   `<title id="t">${title}</title><desc id="d">${desc}</desc>${defs ? `<defs>${defs}</defs>` : ''}${body}</svg>\n`;
 
-// The mark: the little fish with one bigger fin, from the story.
-function fish(cx, cy, s, { body = C.sea, fin = C.orange, width = 6 } = {}) {
-  const p = (x, y) => `${r1(cx + x * s)} ${r1(cy + y * s)}`;
-  return `<path d="M${p(-0.62, 0)}C${p(-0.38, -0.36)} ${p(0.18, -0.4)} ${p(0.58, 0)}C${p(0.18, 0.4)} ${p(-0.38, 0.36)} ${p(-0.62, 0)}Z" fill="none" stroke="${body}" stroke-width="${width}" stroke-linejoin="round"/>` +
-    `<path d="M${p(-0.62, 0)}L${p(-0.92, -0.24)}L${p(-0.86, 0)}L${p(-0.92, 0.24)}Z" fill="${body}" stroke="${body}" stroke-width="${width * 0.6}" stroke-linejoin="round"/>` +
-    `<path d="M${p(0.14, -0.28)}C${p(0.06, -0.52)} ${p(-0.12, -0.68)} ${p(-0.3, -0.66)}C${p(-0.26, -0.5)} ${p(-0.3, -0.36)} ${p(-0.36, -0.24)}Z" fill="${fin}"/>` +
-    `<path d="M${p(-0.02, 0.27)}L${p(0.1, 0.42)}L${p(0.16, 0.26)}Z" fill="${body}"/>` +
-    `<circle cx="${r1(cx + 0.34 * s)}" cy="${r1(cy - 0.06 * s)}" r="${r1(0.05 * s)}" fill="${body}"/>`;
-}
-
+// The mark: the lit door at the end of the pier, the first thing the player walks toward.
 function logo() {
-  return svg(256, 256, 'The Abandoned Facility', 'A small sea-glass fish with one larger orange fin.',
-    `<rect x="4" y="4" width="248" height="248" rx="56" fill="${C.ground}" stroke="${C.edge}" stroke-width="4"/>` +
-    `<path d="M56 206h144" stroke="${C.edge}" stroke-width="4" stroke-linecap="round"/>` +
-    `<path d="M84 222h88" stroke="${C.edge}" stroke-width="4" stroke-linecap="round" opacity=".6"/>` +
-    fish(146, 134, 116, { width: 9 }));
+  const defs = `<linearGradient id="sq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14343c"/><stop offset="1" stop-color="${C.hull}"/></linearGradient>` +
+    `<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5a5e"/><stop offset="1" stop-color="#08201f"/></linearGradient>` +
+    `<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb07a" stop-opacity=".9"/><stop offset="1" stop-color="${C.orange}" stop-opacity="0"/></radialGradient>` +
+    `<linearGradient id="door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0bf"/><stop offset="1" stop-color="${C.orange}"/></linearGradient>` +
+    `<clipPath id="c"><rect width="100" height="100" rx="23"/></clipPath>`;
+  return svg(256, 256, 'The Abandoned Facility', 'A lit doorway in a dark station at the end of a pier over the sea.',
+    `<rect width="100" height="100" rx="23" fill="url(#sq)"/><g clip-path="url(#c)">` +
+    `<rect y="63" width="100" height="37" fill="url(#sea)"/>` +
+    `<path d="M20 63V30h60v33z" fill="#0c2229"/><path d="M29 30v-8h42v8z" fill="#12303a"/><rect x="48" y="11" width="4" height="11" fill="#12303a"/><circle cx="50" cy="10" r="2.8" fill="${C.orange}"/>` +
+    `<circle cx="50" cy="51" r="25" fill="url(#glow)"/><rect x="40" y="38" width="20" height="25" rx="1" fill="url(#door)"/>` +
+    `<path d="M44 63h12l13 37H31z" fill="#2a474c"/><path d="M46.5 63h7l8 37H38.5z" fill="${C.orange}" opacity=".35"/>` +
+    `<rect x="47.5" y="54" width="5" height="9" rx="2" fill="#0b1a1f"/><circle cx="50" cy="53" r="2.8" fill="#0b1a1f"/></g>` +
+    `<rect x=".5" y=".5" width="99" height="99" rx="22.5" fill="none" stroke="#ffffff1f"/>`, defs, '0 0 100 100');
 }
 
-// One flooded station at night: towers, cables, a lit door, a pier, water and rain.
+// The banner: the game's title picture with its title panel, as the title screen shows them.
 function hero(W = 1280, H = 640) {
-  const rand = rng(909);
-  const sea = 470;
-  let back = '', towers = '', lights = '', water = '', rain = '';
+  const jpg = fs.readFileSync(path.join(ROOT, 'media/scenes/coast.jpg')).toString('base64');
+  // The picture is 1600 x 1000. Scale it to the banner's width and keep the station and pier in frame.
+  const iw = W, ih = W * 1000 / 1600, iy = -(ih - H) * 0.3;
+  const px = 48, pw = 600, ph = 484, py = (H - ph) / 2, pad = 40, head = 92;
 
-  // Far skyline in the haze.
-  for (let x = 560; x < W; x += 18 + rand() * 30) {
-    const h = 40 + rand() * 120;
-    back += `<rect x="${r1(x)}" y="${r1(sea - h)}" width="${r1(14 + rand() * 26)}" height="${r1(h)}" fill="${C.panel2}" opacity=".55"/>`;
-  }
+  const tag = text("DIRECTOR'S CUT   /   HARVEY RAYHANSON", { size: 17, x: px + pad, y: py + 40, fill: C.orange, tracking: 0.16 });
+  const scaleY = py + head - 14, left = px + pad, span = pw - 2 * pad;
+  let ticks = '';
+  for (let x = 0; x <= span; x += 8) ticks += `<path d="M${r1(left + x)} ${scaleY}v-7" stroke="${C.tick}" stroke-width="1"/>`;
+  for (const f of [0.14, 0.38, 0.62, 0.86]) ticks += `<path d="M${r1(left + span * f)} ${scaleY}v-15" stroke="${C.major}" stroke-width="2"/>`;
+  const needle = `<rect x="${r1(left + span * 0.05 - 1)}" y="${scaleY - 24}" width="2" height="28" rx="1" fill="${C.orange}"/>`;
 
-  // The station: a central tower with the number 09, flanked by smaller ones.
-  const blocks = [[700, 230, 90], [800, 150, 110], [930, 90, 150], [1100, 170, 110], [1220, 210, 80]];
-  for (const [x, top, w] of blocks) {
-    towers += `<rect x="${x}" y="${top}" width="${w}" height="${sea - top}" fill="${C.panel}" stroke="${C.edge}" stroke-width="2"/>`;
-    for (let y = top + 26; y < sea - 20; y += 34) towers += `<path d="M${x} ${y}h${w}" stroke="${C.edge}" stroke-width="2"/>`;
-    for (let i = 0; i < 2 + rand() * 3; i++) {
-      const ax = x + 10 + rand() * (w - 20), ah = 30 + rand() * 60;
-      towers += `<path d="M${r1(ax)} ${top}v${r1(-ah)}" stroke="${C.edge}" stroke-width="3"/>`;
-      lights += `<circle cx="${r1(ax)}" cy="${r1(top - ah)}" r="3.5" fill="${C.orange}"/><circle cx="${r1(ax)}" cy="${r1(top - ah)}" r="12" fill="${C.orange}" opacity=".18"/>`;
-    }
-    for (let i = 0; i < w / 9; i++) {
-      const wx = x + 8 + rand() * (w - 18), wy = top + 34 + rand() * (sea - top - 60);
-      if (wx > 960 && wx < 1050 && wy > 330) continue; // keep the door clear
-      lights += `<rect x="${r1(wx)}" y="${r1(wy)}" width="7" height="4" fill="${C.orange}" opacity="${r1(0.35 + rand() * 0.6)}"/>`;
-    }
-  }
-  const num = text('09', { size: 120, x: 1005, y: 236, fill: C.dim, anchor: 'middle', opacity: 0.32 });
+  const t1 = text('THE', { size: 60, x: left - 2, y: py + head + 92 });
+  const t2 = text('ABANDONED', { size: 112, x: left - 4, y: py + head + 196 });
+  const t3 = text('FACILITY', { size: 112, x: left - 4, y: py + head + 298 });
+  if (t2.w > span) throw new Error('Title is wider than the panel');
+  const dot = `<rect x="${r1(left - 4 + t3.w + 6)}" y="${py + head + 276}" width="22" height="22" rx="11" fill="${C.orange}"/>`;
+  const line = text('A FLOODED STATION. A VOICE ON THE RADIO. SEVEN ENDINGS.', { size: 21, x: left, y: py + head + 352, fill: C.dim, tracking: 0.05 });
+  if (line.w > span) throw new Error('Line is wider than the panel');
 
-  // Cables between the towers.
-  const cables = [[790, 250, 930, 200], [1040, 210, 1100, 260], [1080, 180, 1220, 240], [700, 300, 800, 240], [560, 330, 700, 300]]
-    .map(([a, b, c, d]) => `<path d="M${a} ${b}Q${(a + c) / 2} ${Math.max(b, d) + 46} ${c} ${d}" stroke="${C.ground}" stroke-width="2.5" fill="none" opacity=".9"/>`).join('');
-
-  // The lit door, the pier and one figure in an orange coat.
-  const door = `<rect x="972" y="352" width="66" height="${sea - 352}" fill="url(#door)"/>` +
-    `<rect x="992" y="340" width="26" height="6" fill="${C.ink}"/>` +
-    `<path d="M985 ${sea}L955 ${H}M1025 ${sea}L1055 ${H}" stroke="${C.edge}" stroke-width="3"/>` +
-    Array.from({ length: 9 }, (_, i) => { const y = sea + 6 + i * 19, k = (y - sea) / (H - sea); return `<path d="M${r1(985 - 30 * k)} ${y}H${r1(1025 + 30 * k)}" stroke="${C.edge}" stroke-width="3"/>`; }).join('') +
-    `<path d="M1000 556h12v22h-12z" fill="${C.orange}"/><circle cx="1006" cy="550" r="6" fill="${C.orange}"/>`;
-
-  // Sea: reflections of the lights, then long swell lines; rain over everything.
-  for (let i = 0; i < 70; i++) {
-    const x = 560 + rand() * (W - 560), y = sea + 8 + rand() * (H - sea);
-    water += `<path d="M${r1(x)} ${r1(y)}h${r1(2 + rand() * 6)}" stroke="${C.orange}" stroke-width="2" opacity="${r1(0.15 + rand() * 0.35)}"/>`;
-  }
-  for (let y = sea + 10; y < H; y += 12 + rand() * 10) {
-    const x = rand() * W;
-    water += `<path d="M${r1(x)} ${r1(y)}h${r1(60 + rand() * 260)}" stroke="${C.sea}" stroke-width="1.5" opacity="${r1(0.06 + rand() * 0.12)}"/>`;
-  }
-  for (let i = 0; i < 160; i++) {
-    const x = rand() * W, y = rand() * H, l = 10 + rand() * 18;
-    rain += `<path d="M${r1(x)} ${r1(y)}l${r1(-l * 0.18)} ${r1(l)}" stroke="${C.dim}" stroke-width="1" opacity="${r1(0.08 + rand() * 0.14)}"/>`;
-  }
-
-  // Radio rings from the tallest mast: the voice the story follows.
-  const rings = [40, 80, 130, 190].map((r, i) => `<circle cx="1005" cy="40" r="${r}" fill="none" stroke="${C.sea}" stroke-width="2" opacity="${r1(0.35 - i * 0.07)}"/>`).join('');
-
-  // Words.
-  const tag = text("DIRECTOR'S CUT   /   A TWINE STORY", { size: 20, x: 112, y: 160, fill: C.orange, tracking: 0.14 });
-  const t1 = text('THE', { size: 64, x: 80, y: 240 });
-  const t2 = text('ABANDONED', { size: 118, x: 78, y: 346 });
-  const t3 = text('FACILITY', { size: 118, x: 78, y: 450 });
-  const dot = `<rect x="${r1(78 + t3.w + 8)}" y="426" width="24" height="24" rx="12" fill="${C.orange}"/>`;
-  const line = text('A FLOODED STATION. A VOICE ON THE RADIO. SEVEN ENDINGS.', { size: 24, x: 80, y: 520, fill: C.dim, tracking: 0.06 });
-
-  const defs = `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.panel}"/><stop offset=".72" stop-color="${C.ground}"/><stop offset="1" stop-color="${C.ground}"/></linearGradient>` +
-    `<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset=".3" stop-color="${C.ground}"/><stop offset=".55" stop-color="${C.ground}" stop-opacity="0"/></linearGradient>` +
-    `<linearGradient id="door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb07a"/><stop offset="1" stop-color="${C.orange}"/></linearGradient>` +
-    `<radialGradient id="glow" cx="1005" cy="420" r="240" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${C.orange}" stop-opacity=".28"/><stop offset="1" stop-color="${C.orange}" stop-opacity="0"/></radialGradient>`;
+  const defs = `<linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C.ground}" stop-opacity=".92"/><stop offset=".42" stop-color="${C.ground}" stop-opacity=".55"/><stop offset=".62" stop-color="${C.ground}" stop-opacity="0"/></linearGradient>` +
+    `<linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.hullTop}"/><stop offset=".3" stop-color="${C.hull}"/></linearGradient>` +
+    `<linearGradient id="dial" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2128"/><stop offset="1" stop-color="#08171c"/></linearGradient>` +
+    `<clipPath id="panel"><rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="14"/></clipPath>`;
 
   return svg(W, H, 'The Abandoned Facility',
-    'A flooded radio station at night above dark water, with a lit door at the end of a pier, beside the game title.',
-    `<rect width="${W}" height="${H}" fill="url(#sky)"/>${back}${rings}<rect width="${W}" height="${H}" fill="url(#glow)"/>` +
-    `${towers}${num.svg}${cables}${lights}${door}${water}${rain}` +
-    `<rect width="${W}" height="${H}" fill="url(#fade)"/>` +
-    `<path d="M80 154h20" stroke="${C.orange}" stroke-width="3"/>${tag.svg}${t1.svg}${t2.svg}${t3.svg}${dot}${line.svg}`, defs);
+    'The title screen of the game: a flooded radio station at night with a lit door at the end of a pier, and the title in an instrument panel with a tuning dial.',
+    `<image href="data:image/jpeg;base64,${jpg}" x="0" y="${r1(iy)}" width="${iw}" height="${r1(ih)}" preserveAspectRatio="none"/>` +
+    `<rect width="${W}" height="${H}" fill="url(#shade)"/>` +
+    `<rect x="${px}" y="${py + 6}" width="${pw}" height="${ph}" rx="14" fill="#01080b" opacity=".45"/>` +
+    `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="14" fill="url(#hull)" opacity=".97"/>` +
+    `<g clip-path="url(#panel)"><rect x="${px}" y="${py}" width="${pw}" height="${head}" fill="url(#dial)"/><path d="M${px} ${py + head}h${pw}" stroke="${C.seam2}"/></g>` +
+    `<rect x="${px + 0.5}" y="${py + 0.5}" width="${pw - 1}" height="${ph - 1}" rx="13.5" fill="none" stroke="${C.seam}"/>` +
+    `${tag.svg}${ticks}${needle}${t1.svg}${t2.svg}${t3.svg}${dot}${line.svg}`, defs);
 }
 
 function write(rel, data) {

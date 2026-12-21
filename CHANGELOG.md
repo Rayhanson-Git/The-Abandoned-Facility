@@ -3,6 +3,15 @@
 ## Unreleased
 
 ### Changed
+- New look: the field recorder. Each passage sits in one solid instrument panel. A tuning dial across its
+  top moves one notch per chapter, choices are numbered keys with a light that comes on under the
+  pointer, the main action is an orange key, and puzzles sit in recessed screens inside the panel. The
+  title screen, endings and death screens use the same panel, and panels, the map and the status line
+  share its rounded hull.
+- The story text is set in Public Sans instead of Arial.
+- New logo and browser tab icon: the lit door at the end of the pier, in place of the fish.
+- The README banner and social preview are now the game's own title picture with its title panel, in
+  place of a drawn scene. The README has screenshots and a table of controls.
 - Links to the live game, the share preview and the credits now use GitHub's own addresses.
 - Motion pass on the existing look. When the scene changes, the old picture dissolves from the top down
   instead of cutting. Each passage draws its chapter line, raises its headline and brings the text in
