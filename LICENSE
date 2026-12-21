@@ -27,6 +27,8 @@ Third-party parts keep their own licenses:
 - Chapbook 2.3.1 story format (vendor/chapbook-2.3.1.html), by Chris Klimas: MIT License.
 - Barlow Condensed font (media/fonts/barlow.ttf), by the Barlow Project Authors:
   SIL Open Font License 1.1. The full license text is embedded in src/style.css.
+- Public Sans font (media/fonts/public-sans.woff2), by the Public Sans Project Authors:
+  SIL Open Font License 1.1. The full license text is in media/fonts/public-sans-OFL.txt.
 - The surf in the sound design is processed from "Sea waves.wav" by Ganesh Mohan T,
   Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
   Audio derived from it is shared under the same license.
